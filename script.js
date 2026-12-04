@@ -167,7 +167,7 @@
   var outputPanel = document.getElementById('output-panel');
   var outputBody = document.getElementById('output-body');
   var outputBack = document.getElementById('output-back');
-  var outputMq = window.matchMedia('(max-aspect-ratio: 3/4)');
+  var outputMq = window.matchMedia('(aspect-ratio > 3/4)');
   var outputOpen = false;
   // AI 接口：按顺序尝试，第一个失败会自动回落到下一个
   // 1) 腾讯云 SCF 函数 URL（国内直连，推荐主用）——部署后把地址换成你的函数 URL
@@ -704,7 +704,7 @@
   if (!input || !composer) return;
 
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
-  var phoneMq = window.matchMedia('(max-aspect-ratio: 3/4)');
+  var phoneMq = window.matchMedia('(aspect-ratio > 3/4)');
   var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
   function updateHint() {
