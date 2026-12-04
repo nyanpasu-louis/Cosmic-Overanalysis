@@ -1,41 +1,29 @@
-/* Theme cycling — palettes and switching logic from script-参考.js */
+/* Quiet Rose theme */
 (function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var storageKey = 'cosmic-overanalysis-theme';
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+
   try {
-    var P = [
-      {p:'#8AAD9E',c:'#EAF0EE',o:'#1E2623',b:'#E5EDEA',l:'#DEE8E4',f:'#F6F8F7',h:'#718E82',s:'rgba(138,173,158,0.08)',x:'#232421',y:'#6D6F6B',z:'#949591',d:'#BEC5BC',i:'#ACB5AC'},
-      {p:'#8D9FB2',c:'#EAEEF1',o:'#1F2327',b:'#E6EAEE',l:'#DFE4E9',f:'#F6F7F9',h:'#748292',s:'rgba(141,159,178,0.08)',x:'#232322',y:'#6D6D6D',z:'#949493',d:'#BFC1C2',i:'#AEB1B3'},
-      {p:'#B89298',c:'#F2EBEC',o:'#282021',b:'#EFE7E8',l:'#EBE0E2',f:'#F9F6F7',h:'#97787D',s:'rgba(184,146,152,0.08)',x:'#252321',y:'#726B6A',z:'#989391',d:'#CCBDBA',i:'#BDACAA'},
-      {p:'#A89AB8',c:'#EFEDF2',o:'#252228',b:'#ECE9EF',l:'#E7E3EB',f:'#F8F7F9',h:'#8A7E97',s:'rgba(168,154,184,0.08)',x:'#242322',y:'#716C6E',z:'#979493',d:'#C7BFC4',i:'#B7AFB5'},
-      {p:'#B5A888',c:'#F2EFEA',o:'#28251E',b:'#EFECE5',l:'#EAE7DE',f:'#F9F8F5',h:'#948A70',s:'rgba(181,168,136,0.08)',x:'#252420',y:'#726E68',z:'#98958F',d:'#CBC3B6',i:'#BCB4A4'},
-      {p:'#8DADA5',c:'#EAF0EF',o:'#1F2624',b:'#E6EDEB',l:'#DFE8E6',f:'#F6F8F8',h:'#748E87',s:'rgba(141,173,165,0.08)',x:'#232421',y:'#6D6F6C',z:'#949592',d:'#BFC5BE',i:'#AEB5AE'},
-      {p:'#AD94A0',c:'#F0ECEE',o:'#262123',b:'#EDE7EA',l:'#E8E1E4',f:'#F8F6F7',h:'#8E7983',s:'rgba(173,148,160,0.08)',x:'#252321',y:'#716C6B',z:'#979391',d:'#C8BDBD',i:'#B9ADAC'},
-      {p:'#AD8A7A',c:'#F0EAE7',o:'#261E1B',b:'#EDE5E2',l:'#E8DEDA',f:'#F8F6F4',h:'#8E7164',s:'rgba(173,138,122,0.08)',x:'#252220',y:'#716A67',z:'#97928E',d:'#C8BAB1',i:'#B9A99F'},
-      {p:'#A3A888',c:'#EEEFEA',o:'#24251E',b:'#EBECE5',l:'#E5E7DE',f:'#F8F8F5',h:'#868A70',s:'rgba(163,168,136,0.08)',x:'#242420',y:'#706E68',z:'#96958F',d:'#C5C3B6',i:'#B5B4A4'}
-    ];
-    var S = document.documentElement.style, cur = 0;
+    if (localStorage.getItem(storageKey) === 'dark') applyTheme('dark');
+  } catch {
+    // The toggle still works when browser storage is unavailable.
+  }
 
-    function A(n) {
-      var d = P[n];
-      // Use setProperty (not cssText) so each variable is seen as "changed"
-      // rather than "removed-then-added", which triggers CSS transitions.
-      S.setProperty('--accent', d.p);
-      S.setProperty('--accent-hover', d.h);
-      S.setProperty('--accent-subtle', d.s);
-      S.setProperty('--primary-container', d.c);
-      S.setProperty('--on-primary-container', d.o);
-      S.setProperty('--bg', d.b);
-      S.setProperty('--log-bg', d.l);
-      S.setProperty('--surface', d.f);
-      S.setProperty('--text', d.x);
-      S.setProperty('--text-secondary', d.y);
-      S.setProperty('--text-tertiary', d.z);
-      S.setProperty('--border', d.d);
-      S.setProperty('--input-border', d.i);
+  toggle.addEventListener('click', function () {
+    var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try {
+      localStorage.setItem(storageKey, theme);
+    } catch {
+      // Keep the current theme for this page.
     }
-
-    A(Math.floor(Math.random() * P.length));
-    setInterval(function () { cur = (cur + 1) % P.length; A(cur); }, 10000);
-  } catch (e) {}
+  });
 })();
 
 /* Minimal self-contained Markdown renderer (no external dependencies) */

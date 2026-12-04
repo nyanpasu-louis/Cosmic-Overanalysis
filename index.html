@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">深色模式</button>
+
   <header class="site-header">
     <h1 class="title">容我多想</h1>
     <p class="subtitle">Cosmic Overanalysis</p>
@@ -15,7 +17,7 @@
   <section class="composer" aria-label="输入区">
     <div class="input-wrap">
       <textarea id="main-input" class="big-input" rows="7" spellcheck="false" maxlength="4000" aria-label="请输入文本"></textarea>
-      <div class="input-placeholder" id="input-placeholder">
+      <div class="input-placeholder" id="input-placeholder" aria-hidden="true">
         <span class="ph-main">请输入文本</span>
         <span class="ph-hint">一切文字 随便什么神圣或雷霆内容都行</span>
         <span class="ph-hint">无论你输入什么 我都会尽我全力认真解读喵</span>
@@ -74,6 +76,8 @@
     </div>
     <div class="history-detail-body" id="history-detail-body"></div>
   </section>
+
+  <footer class="site-footer">内容由AI生成，请谨慎鉴别</footer>
 
   <script src="script.js"></script>
 </body>
