@@ -54,6 +54,8 @@
   --panel-duration: 200ms;
 }
 
+:root.is-phone { --dashed-width: 1px; }
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page-bg: #1B1B1B;
@@ -584,8 +586,6 @@ body.output-open .composer {
 
 /* Portrait phone panels */
 @media (aspect-ratio < 3/4) {
-  :root { --dashed-width: 1px; }
-
   .big-input { padding: 14px; }
   .btn-send { padding-inline: 12px; }
 
