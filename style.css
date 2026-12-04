@@ -583,8 +583,8 @@ body.output-open .composer {
 }
 
 /* Portrait phone panels */
-@media (aspect-ratio > 3/4) {
-  :root { --dashed-width: 1.5px; }
+@media (aspect-ratio < 3/4) {
+  :root { --dashed-width: 1px; }
 
   .big-input { padding: 14px; }
   .btn-send { padding-inline: 12px; }
