@@ -1,3 +1,4 @@
+/* Minimal self-contained Markdown renderer (no external dependencies) */
 (function () {
   function esc(s) {
     return String(s)
@@ -133,9 +134,12 @@
   };
 })();
 
-
+/* Generation and inline result */
 (function () {
   var input = document.getElementById('main-input');
+  var fontToggle = document.getElementById('font-toggle');
+  var themeToggle = document.getElementById('theme-toggle');
+  var themeColor = document.querySelector('meta[name="theme-color"]');
   var masthead = document.querySelector('.masthead');
   var composer = document.querySelector('.composer');
   var panel = document.getElementById('output-panel');
@@ -278,6 +282,18 @@
       sending = false;
     }
   }
+
+  fontToggle.addEventListener('click', function () {
+    var enabled = document.documentElement.classList.toggle('noto-sans');
+    fontToggle.setAttribute('aria-pressed', String(enabled));
+  });
+
+  themeToggle.addEventListener('click', function () {
+    var root = document.documentElement;
+    var enabled = root.classList.toggle('dark-mode');
+    themeToggle.setAttribute('aria-pressed', String(enabled));
+    themeColor.content = window.getComputedStyle(root).backgroundColor;
+  });
 
   input.addEventListener('keydown', function (event) {
     if (event.key !== 'Enter' || event.ctrlKey || event.metaKey ||
