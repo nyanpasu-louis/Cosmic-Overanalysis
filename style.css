@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Noto Sans Local";
-  src: url("fonts/NotoSans.ttf") format("truetype");
+  font-family: "GenRyuMin2TC";
+  src: url("fonts/GenRyuMin2TC-M.otf") format("opentype");
   font-display: swap;
 }
 
@@ -10,18 +10,44 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("fonts/NotoSans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --background: #fff5f6;
+  --background: #fffbfb;
   --ink: #302429;
   --accent-ink: #762331;
   --muted: #88636c;
   --surface: #fff0f2;
   --line: #ffc0cb;
-  --gutter: clamp(20px, 5vw, 72px);
-  font-family: "Anthropic Serif", "Noto Sans Local", "Microsoft YaHei", sans-serif;
+  --gutter: clamp(20px, 5vw, 8px);
+  font-family: "Anthropic Serif", "GenRyuMin2TC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: var(--background);
+}
+
+:root.dark-mode {
+  color-scheme: dark;
+  --background: #21171b;
+  --ink: #f4e4e9;
+  --accent-ink: #ffb4c3;
+  --muted: #c7a3ae;
+  --surface: #302128;
+  --line: #9b6475;
+}
+
+:root.noto-sans {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.noto-sans .masthead h1,
+.noto-sans .article :is(pre, code) {
+  font-family: inherit;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,11 +89,11 @@ main:has(.result:not([hidden])) .composer {
 
 .masthead h1 {
   margin: 0;
-  font-family: "Noto Sans Local", "Microsoft YaHei", sans-serif;
-  font-size: clamp(30px, 5vw, 36px);
+  font-family: "GenRyuMin2TC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(44px, 5vw, 36px);
   font-weight: 700;
-  letter-spacing: .24em;
-  padding-inline-start: .24em;
+  letter-spacing: .14em;
+  padding-inline-start: .05em;
   line-height: 1.4;
 }
 
@@ -93,7 +119,7 @@ textarea {
   field-sizing: content;
   resize: none;
   border: 0;
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px dashed var(--line);
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -115,11 +141,31 @@ button {
 }
 
 button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent-ink);
+  outline: 2px dashed var(--accent-ink);
   outline-offset: 3px;
 }
 
 button:not(:disabled):active { transform: scale(.97); }
+
+.page-controls {
+  align-self: flex-end;
+  display: flex;
+  gap: 8px;
+  margin: var(--gutter) var(--gutter) 0 0;
+}
+
+.page-controls button {
+  padding: 0 12px;
+  border: 1px dashed var(--accent-ink);
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: 13px;
+}
+
+.page-controls button:hover,
+.page-controls button[aria-pressed="true"] {
+  background: var(--surface);
+}
 
 #composer-shortcut {
   margin: 8px 0 0;
@@ -141,7 +187,7 @@ button:not(:disabled):active { transform: scale(.97); }
   width: 100%;
   max-width: 1100px;
   margin: 64px auto 0;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px dashed var(--line);
   padding-block-start: 32px;
 }
 
@@ -169,10 +215,10 @@ button:not(:disabled):active { transform: scale(.97); }
 .article > :first-child { margin-block-start: 0; }
 .article p { margin: 0 0 1em; text-indent: 2em; }
 .article :is(h1, h2, h3, h4, h5, h6) { line-height: 1.45; margin: 1.4em 0 .65em; }
-.article a { color: var(--accent-ink); }
-.article blockquote { margin-inline: 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--line); }
+.article a { color: var(--accent-ink); text-decoration-style: dashed; }
+.article blockquote { margin-inline: 0; padding-inline-start: 16px; border-inline-start: 2px dashed var(--line); }
 .article pre { white-space: pre-wrap; background: var(--surface); padding: 16px; }
-.article hr { border: 0; border-block-start: 1px solid var(--line); }
+.article hr { border: 0; border-block-start: 1px dashed var(--line); }
 
 .result-actions {
   display: flex;
@@ -180,13 +226,13 @@ button:not(:disabled):active { transform: scale(.97); }
   align-items: center;
   justify-content: flex-end;
   gap: 8px 16px;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px dashed var(--line);
   margin-block-start: 32px;
   padding-block-start: 8px;
 }
 
 .result-actions button { color: var(--accent-ink); background: transparent; padding: 0 8px; }
-.result-actions button:hover { text-decoration: underline; }
+.result-actions button:hover { text-decoration: underline dashed; }
 .download { position: relative; }
 .download-options {
   position: absolute;
@@ -194,7 +240,7 @@ button:not(:disabled):active { transform: scale(.97); }
   z-index: 1;
   display: flex;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px dashed var(--line);
 }
 .copy-status {
   order: -1;
