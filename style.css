@@ -5,8 +5,9 @@
 }
 
 @font-face {
-  font-family: "Anthropic Serif";
-  src: url("fonts/AnthropicSerif-Display-Regular-Static.otf") format("opentype");
+  font-family: "Newsreader";
+  src: url("fonts/Newsreader-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 500 600;
   font-display: swap;
 }
 
@@ -25,8 +26,9 @@
   --muted: #88636c;
   --surface: #fff0f2;
   --line: #ffc0cb;
+  font-weight: 500;
   --gutter: clamp(20px, 5vw, 8px);
-  font-family: "Anthropic Serif", "GenRyuMin2TC", "Microsoft YaHei", sans-serif;
+  font-family: "Newsreader", "GenRyuMin2TC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: var(--background);
 }
@@ -41,7 +43,12 @@
   --line: #9b6475;
 }
 
+:root:not(.noto-sans) :is(h2, h3, h4, h5, h6, .article h1, strong, b, th) {
+  font-weight: 600;
+}
+
 :root.noto-sans {
+  font-weight: 400;
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
 
