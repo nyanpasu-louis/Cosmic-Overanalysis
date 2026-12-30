@@ -5,8 +5,8 @@
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("fonts/SourceSerif4-VariableFont_opsz,wght.ttf") format("truetype");
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-VariableFont_wght.ttf") format("truetype");
   font-weight: 500 600;
   font-display: swap;
 }
@@ -28,7 +28,7 @@
   --line: #ffc0cb;
   font-weight: 500;
   --gutter: clamp(20px, 5vw, 8px);
-  font-family: "Source Serif 4", "GenRyuMin2TC", "Microsoft YaHei", sans-serif;
+  font-family: "EB Garamond", "GenRyuMin2TC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: var(--background);
 }
